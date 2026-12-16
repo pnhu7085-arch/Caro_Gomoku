@@ -1,0 +1,86 @@
+{
+  "src/caro_logic.cpp": {
+    "mtime": 1797428776.8515477,
+    "seen": 1797429428.3741982,
+    "ast_hash": "bb4e81f6c56c81dbec8bf51f3e9eb739",
+    "semantic_hash": ""
+  },
+  "src/caro_logic.h": {
+    "mtime": 1797428776.925786,
+    "seen": 1797429428.3742046,
+    "ast_hash": "25f3856b46dd55118c5487dcece8217f",
+    "semantic_hash": ""
+  },
+  "src/caro_ui.cpp": {
+    "mtime": 1797428776.9763327,
+    "seen": 1797429428.3742075,
+    "ast_hash": "03c3d27807ecd81f11031e575d734837",
+    "semantic_hash": ""
+  },
+  "src/caro_ui.h": {
+    "mtime": 1797428777.0103393,
+    "seen": 1797429428.3742092,
+    "ast_hash": "37a8189f9c6fcfc943f4747089e464a2",
+    "semantic_hash": ""
+  },
+  "src/file_manager.cpp": {
+    "mtime": 1797428777.0523982,
+    "seen": 1797429428.3742108,
+    "ast_hash": "7fe83f9b6d56a40d73d84d5a3a5328df",
+    "semantic_hash": ""
+  },
+  "src/file_manager.h": {
+    "mtime": 1797428777.0891116,
+    "seen": 1797429428.374212,
+    "ast_hash": "f95f33e7302bf0cdfa826489872cbae4",
+    "semantic_hash": ""
+  },
+  "src/main.cpp": {
+    "mtime": 1797428777.1256697,
+    "seen": 1797429428.3742137,
+    "ast_hash": "84a9454951efd8b307f2e63d0dfe4bfe",
+    "semantic_hash": ""
+  },
+  "web/app.js": {
+    "mtime": 1797429999.0875652,
+    "seen": 1797430020.0692296,
+    "ast_hash": "707c8b0924311721afd10c21a7c1b7e2",
+    "semantic_hash": ""
+  },
+  "web/style.css": {
+    "mtime": 1797429880.0004318,
+    "seen": 1797430020.0692332,
+    "ast_hash": "4092b153eed7d196ce6794d5b4003be9",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797429526.6697094,
+    "seen": 1797430020.0692358,
+    "ast_hash": "c34a15fb6563e3d623fe70b8507d7c88",
+    "semantic_hash": ""
+  },
+  "ARCHITECTURE.md": {
+    "mtime": 1797428776.7792003,
+    "seen": 1797429428.3742185,
+    "ast_hash": "9060f21590f39228e9b2adb891c871c4",
+    "semantic_hash": ""
+  },
+  "CMakeLists.txt": {
+    "mtime": 1797427838.7426238,
+    "seen": 1797429428.3742201,
+    "ast_hash": "d9b90f4fb52fa01969e629c18b7f5869",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1797428776.8132157,
+    "seen": 1797429428.3742218,
+    "ast_hash": "022d89f7e82d20501623709ffc9696e3",
+    "semantic_hash": ""
+  },
+  "web/index.html": {
+    "mtime": 1797429803.5229075,
+    "seen": 1797430020.069246,
+    "ast_hash": "7b60f059b858b5e811582260e53918fb",
+    "semantic_hash": ""
+  }
+}

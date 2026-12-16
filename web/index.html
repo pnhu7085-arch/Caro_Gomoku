@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="wood">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caro Arena — Cờ Caro Gomoku 15×15</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ==================================================================== -->
+  <!-- MÀN HÌNH 1: TRANG CHÍNH (LANDING PAGE — HIỆN NGAY KHI VÀO WEB)       -->
+  <!-- ==================================================================== -->
+  <div id="landing-screen" class="landing-screen">
+    <header class="navbar">
+      <div class="nav-inner">
+        <a href="#" class="brand-logo" aria-label="Caro Arena Trang chủ">
+          <span class="mini-mark"><span class="mark-x">X</span><span class="mark-o">O</span></span>
+          <div>
+            <strong>Caro Arena</strong>
+            <span class="version-pill">V1.0</span>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <button id="btn-landing-theme" type="button" class="btn btn-secondary btn-sm">
+            Theme: Gỗ Cổ Điển
+          </button>
+          <button id="btn-open-login" type="button" class="btn btn-secondary btn-sm">
+            Đăng nhập
+          </button>
+          <button id="btn-open-register" type="button" class="btn btn-primary btn-sm">
+            Đăng ký
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <section class="hero-section">
+        <div class="hero-copy">
+          <span class="hero-badge">Đồ án KTLT • Bàn cờ 15×15 chuẩn Gomoku</span>
+          <h1>Đấu Trí Cờ Caro 5 Quân Liên Tiếp</h1>
+          <p class="hero-lead">
+            Trải nghiệm giao diện bàn cờ sắc nét với luật <strong>Chặn 2 đầu (Caro Việt Nam)</strong>
+            hoặc <strong>Không chặn</strong>. Vào chơi ngay không cần tài khoản, hoặc đăng nhập để
+            mở Sảnh Đấu: tạo phòng, tìm phòng và kết bạn thách đấu.
+          </p>
+
+          <div class="hero-cta">
+            <button id="btn-play-guest-hero" type="button" class="btn btn-primary btn-lg">
+              Chơi ngay (Chế độ Khách)
+            </button>
+            <button id="btn-hero-login" type="button" class="btn btn-secondary btn-lg">
+              Đăng nhập vào Sảnh Đấu
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <strong>15×15</strong>
+              <span>Bàn cờ chuẩn</span>
+            </div>
+            <div class="stat-pill">
+              <strong>O(1)</strong>
+              <span>CheckWin 4 trục</span>
+            </div>
+            <div class="stat-pill">
+              <strong>2 Theme</strong>
+              <span>Gỗ &amp; Dark Mode</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minh họa bàn cờ sống động bên phải Hero -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="preview-board-card">
+            <div class="preview-board-header">
+              <span>Phòng Mẫu #CARO-101</span>
+              <span class="live-dot"><i></i> Trực quan</span>
+            </div>
+            <div id="hero-preview-grid" class="preview-grid"></div>
+            <div class="preview-board-footer">
+              <span>5 quân liên tiếp • Đường thắng phát sáng</span>
+              <strong class="mark-x">X Thắng</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-section" aria-label="Tính năng nổi bật">
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+              <path d="M9 3v18M15 3v18M3 9h18M3 15h18"></path>
+            </svg>
+          </div>
+          <h3>Chọn chế độ &amp; Luật chơi</h3>
+          <p>
+            Đấu 2 người tại chỗ (PvP), ghép trận nhanh hoặc tạo phòng riêng. Bật/tắt linh hoạt
+            luật <strong>Chặn 2 đầu</strong> ngay cả trong trận.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M21 21l-4.3-4.3"></path>
+            </svg>
+          </div>
+          <h3>Tìm phòng &amp; Tạo phòng riêng</h3>
+          <p>
+            Tìm kiếm phòng theo mã hoặc tên phòng, lọc nhanh phòng đang chờ 1/2 người và tạo
+            phòng riêng đặt luật theo ý muốn.
+          </p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M19 8v6M16 11h6"></path>
+            </svg>
+          </div>
+          <h3>Kết bạn &amp; Thách đấu</h3>
+          <p>
+            Tìm tài khoản người chơi khác, gửi/chấp nhận lời mời kết bạn, lưu tỉ số cá nhân
+            bền vững và mời bạn bè vào bàn đấu ngay.
+          </p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MODAL ĐĂNG NHẬP & ĐĂNG KÝ (CHỈ MỞ KHI NGƯỜI DÙNG BẤM)                -->
+  <!-- ==================================================================== -->
+  <dialog id="auth-modal" class="auth-modal" aria-labelledby="auth-modal-title">
+    <div class="auth-modal-box">
+      <button id="btn-close-auth" type="button" class="modal-close-btn" aria-label="Đóng hộp thoại">
+        &times;
+      </button>
+
+      <div class="auth-header">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="mark-x">X</span><span class="mark-o">O</span>
+        </div>
+        <h2 id="auth-modal-title">Tài khoản Caro Arena</h2>
+        <p class="auth-subtitle">Đăng nhập để vào Sảnh Đấu: Kết bạn, Tìm phòng &amp; Lưu tỉ số</p>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button id="tab-login" class="tab-btn active" type="button" role="tab" aria-selected="true">
+          Đăng nhập
+        </button>
+        <button id="tab-register" class="tab-btn" type="button" role="tab" aria-selected="false">
+          Đăng ký
+        </button>
+      </div>
+
+      <!-- Form Đăng nhập -->
+      <form id="login-form" class="auth-form">
+        <div class="field-group">
+          <label for="login-username">Tên đăng nhập</label>
+          <input id="login-username" type="text" autocomplete="username" placeholder="Nhập tên tài khoản..." minlength="3" maxlength="30" required />
+        </div>
+        <div class="field-group">
+          <label for="login-password">Mật khẩu</label>
+          <input id="login-password" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu..." minlength="4" maxlength="30" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Đăng nhập vào Sảnh Đấu</button>
+      </form>
+
+      <!-- Form Đăng ký -->
+      <form id="register-form" class="auth-form hidden">
+        <div class="field-group">
+          <label for="reg-username">Tên tài khoản mới</label>
+          <input id="reg-username" type="text" autocomplete="username" placeholder="Tối thiểu 3 ký tự, không dấu cách" minlength="3" maxlength="30" required />
+        </div>
+        <div class="field-group">
+          <label for="reg-password">Mật khẩu</label>
+          <input id="reg-password" type="password" autocomplete="new-password" placeholder="Tối thiểu 4 ký tự" minlength="4" maxlength="30" required />
+        </div>
+        <div class="field-group">
+          <label for="reg-confirm">Xác nhận mật khẩu</label>
+          <input id="reg-confirm" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu..." minlength="4" maxlength="30" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Tạo tài khoản mới</button>
+      </form>
+
+      <div id="auth-feedback" class="auth-feedback" role="status" aria-live="polite"></div>
+    </div>
+  </dialog>
+
+  <!-- ==================================================================== -->
+  <!-- MÀN HÌNH 2: SẢNH CHỜ / MENU SAU ĐĂNG NHẬP                            -->
+  <!-- (CHỌN CHẾ ĐỘ, SEARCH PHÒNG / TẠO PHÒNG, KẾT BẠN, HỒ SƠ)              -->
+  <!-- ==================================================================== -->
+  <div id="lobby-screen" class="lobby-screen hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="mini-mark"><span class="mark-x">X</span><span class="mark-o">O</span></span>
+        <div>
+          <strong>Caro Arena</strong>
+          <span class="version-pill">Sảnh Đấu</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="user-badge">
+          <span class="user-avatar" id="lobby-user-avatar">U</span>
+          <div class="user-badge-text">
+            <span class="user-name" id="lobby-user-name">Người chơi</span>
+            <span class="user-code" id="lobby-user-code">#CR-0000</span>
+          </div>
+        </div>
+        <button id="btn-lobby-theme" type="button" class="btn btn-secondary btn-sm">
+          Theme: Gỗ Cổ Điển
+        </button>
+        <button id="btn-lobby-logout" type="button" class="btn btn-danger-outline btn-sm">
+          Đăng xuất
+        </button>
+      </div>
+    </header>
+
+    <div class="lobby-layout">
+      <!-- Menu bên trái của Sảnh Chờ -->
+      <aside class="lobby-sidebar" aria-label="Menu Sảnh Đấu">
+        <nav class="lobby-nav">
+          <button type="button" class="lobby-nav-btn active" data-lobby-tab="modes">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span>Chọn chế độ chơi</span>
+          </button>
+
+          <button type="button" class="lobby-nav-btn" data-lobby-tab="rooms">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M21 21l-4.3-4.3"></path>
+            </svg>
+            <span>Tìm &amp; Tạo phòng</span>
+            <span id="nav-rooms-count" class="nav-badge">0</span>
+          </button>
+
+          <button type="button" class="lobby-nav-btn" data-lobby-tab="friends">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>Kết bạn</span>
+            <span id="nav-requests-count" class="nav-badge accent hidden">0</span>
+          </button>
+
+          <button type="button" class="lobby-nav-btn" data-lobby-tab="profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+            </svg>
+            <span>Hồ sơ &amp; Thành tích</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-quick-stats">
+          <span class="card-eyebrow">Tóm tắt tài khoản</span>
+          <div class="quick-stat-row">
+            <span>Thắng (X / O)</span>
+            <strong><span id="lobby-stat-x">0</span> / <span id="lobby-stat-o">0</span></strong>
+          </div>
+          <div class="quick-stat-row">
+            <span>Ván hòa</span>
+            <strong id="lobby-stat-draw">0</strong>
+          </div>
+          <div class="quick-stat-row">
+            <span>Bạn bè</span>
+            <strong id="lobby-stat-friends">0</strong>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Nội dung chính Sảnh Chờ -->
+      <main class="lobby-content">
+        <!-- TAB 1: CHỌN CHẾ ĐỘ CHƠI -->
+        <section id="lobby-tab-modes" class="lobby-panel">
+          <div class="section-head">
+            <div>
+              <h2>Chọn chế độ chơi</h2>
+              <p>Chọn hình thức thi đấu phù hợp hoặc tạo phòng riêng để mời bạn bè.</p>
+            </div>
+            <label class="inline-rule-chip" for="lobby-default-rule">
+              <input id="lobby-default-rule" type="checkbox" checked />
+              <span>Mặc định: Luật chặn 2 đầu</span>
+            </label>
+          </div>
+
+          <div class="modes-grid">
+            <article class="mode-card featured">
+              <span class="mode-tag">Phổ biến nhất</span>
+              <h3>Đấu 2 Người (PvP)</h3>
+              <p>
+                Hai người chơi đánh X và O luân phiên trên bàn cờ 15×15. Lưu tự động tỉ số
+                vào tài khoản của bạn.
+              </p>
+              <button id="btn-mode-pvp" type="button" class="btn btn-primary btn-full">
+                Vào bàn đấu PvP
+              </button>
+            </article>
+
+            <article class="mode-card">
+              <span class="mode-tag">Nhanh</span>
+              <h3>Ghép Trận Nhanh</h3>
+              <p>
+                Tự động tìm một phòng đang chờ (1/2) khớp với luật chơi bạn chọn và vào trận ngay lập tức.
+              </p>
+              <button id="btn-mode-quickmatch" type="button" class="btn btn-secondary btn-full">
+                Tìm trận ngay
+              </button>
+            </article>
+
+            <article class="mode-card">
+              <span class="mode-tag">Tùy chỉnh</span>
+              <h3>Tạo Phòng Riêng</h3>
+              <p>
+                Đặt tên phòng, chọn luật Chặn 2 đầu / Không chặn, tùy chọn mã phòng để mời bạn bè cùng chơi.
+              </p>
+              <button id="btn-mode-open-create" type="button" class="btn btn-secondary btn-full">
+                Mở danh sách &amp; Tạo phòng
+              </button>
+            </article>
+
+            <article class="mode-card upcoming">
+              <span class="mode-tag muted">Lộ trình V2.0</span>
+              <h3>Đấu Với Máy AI (PvE)</h3>
+              <p>
+                Chế độ đánh với máy AI sử dụng thuật toán đánh giá điểm tấn công/phòng thủ 4 trục
+                sẽ mở khóa ở Version 2.0.
+              </p>
+              <button type="button" class="btn btn-secondary btn-full" disabled>
+                Sắp ra mắt ở V2.0
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- TAB 2: TÌM PHÒNG & TẠO PHÒNG -->
+        <section id="lobby-tab-rooms" class="lobby-panel hidden">
+          <div class="section-head">
+            <div>
+              <h2>Tìm phòng &amp; Tạo phòng đấu</h2>
+              <p>Tìm nhanh theo mã phòng (VD: CARO-101), tên phòng hoặc tên chủ phòng.</p>
+            </div>
+            <button id="btn-toggle-create-room" type="button" class="btn btn-primary btn-sm">
+              + Tạo phòng mới
+            </button>
+          </div>
+
+          <!-- Form tạo phòng mới (ẩn/hiện gọn gàng) -->
+          <form id="create-room-form" class="create-room-card hidden">
+            <div class="create-room-grid">
+              <div class="field-group">
+                <label for="room-name-input">Tên phòng</label>
+                <input id="room-name-input" type="text" placeholder="VD: Giao lưu KTLT cuối tuần" maxlength="40" required />
+              </div>
+              <div class="field-group">
+                <label for="room-rule-select">Luật chiến thắng</label>
+                <select id="room-rule-select">
+                  <option value="block">Luật chặn 2 đầu (Caro VN)</option>
+                  <option value="open">Không chặn 2 đầu</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="room-pass-input">Mật khẩu phòng (tùy chọn)</label>
+                <input id="room-pass-input" type="text" placeholder="Để trống nếu công khai" maxlength="16" />
+              </div>
+            </div>
+            <div class="create-room-actions">
+              <button type="submit" class="btn btn-primary btn-sm">Tạo &amp; Vào phòng ngay</button>
+              <button id="btn-cancel-create-room" type="button" class="btn btn-secondary btn-sm">Hủy</button>
+            </div>
+          </form>
+
+          <!-- Thanh tìm kiếm & bộ lọc phòng -->
+          <div class="toolbar-row">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.3-4.3"></path>
+              </svg>
+              <input id="room-search-input" type="search" placeholder="Nhập mã phòng, tên phòng hoặc chủ phòng..." />
+            </div>
+
+            <div class="filter-pills" role="group" aria-label="Lọc phòng">
+              <button type="button" class="filter-pill active" data-room-filter="all">Tất cả</button>
+              <button type="button" class="filter-pill" data-room-filter="waiting">Đang chờ (1/2)</button>
+              <button type="button" class="filter-pill" data-room-filter="block">Chặn 2 đầu</button>
+              <button type="button" class="filter-pill" data-room-filter="open">Không chặn</button>
+            </div>
+          </div>
+
+          <div id="rooms-list" class="rooms-grid"></div>
+        </section>
+
+        <!-- TAB 3: KẾT BẠN & THÁCH ĐẤU -->
+        <section id="lobby-tab-friends" class="lobby-panel hidden">
+          <div class="section-head">
+            <div>
+              <h2>Kết bạn &amp; Thách đấu</h2>
+              <p>Tìm người chơi theo tên tài khoản để kết bạn và mời vào bàn cờ.</p>
+            </div>
+          </div>
+
+          <div class="friends-grid-layout">
+            <!-- Cột trái: Tìm kiếm & Gửi lời mời kết bạn -->
+            <div class="panel-card">
+              <span class="card-eyebrow">Tìm người chơi &amp; Kết bạn</span>
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M21 21l-4.3-4.3"></path>
+                </svg>
+                <input id="friend-search-input" type="search" placeholder="Tìm theo tên tài khoản..." />
+              </div>
+              <div id="friend-feedback" class="inline-feedback" role="status" aria-live="polite"></div>
+              <div id="friend-search-results" class="people-list"></div>
+            </div>
+
+            <!-- Cột phải: Lời mời đến & Danh sách bạn bè -->
+            <div class="friends-right-col">
+              <div class="panel-card">
+                <span class="card-eyebrow">Lời mời kết bạn đến</span>
+                <div id="friend-requests-list" class="people-list"></div>
+              </div>
+
+              <div class="panel-card">
+                <span class="card-eyebrow">Danh sách bạn bè của bạn</span>
+                <div id="friends-list" class="people-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 4: HỒ SƠ & THÀNH TÍCH -->
+        <section id="lobby-tab-profile" class="lobby-panel hidden">
+          <div class="section-head">
+            <div>
+              <h2>Hồ sơ &amp; Thành tích cá nhân</h2>
+              <p>Dữ liệu tài khoản, tỉ số và danh sách bạn bè được lưu tự động trên trình duyệt.</p>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            <div class="panel-card profile-hero-card">
+              <div class="profile-avatar-lg" id="profile-avatar-lg">U</div>
+              <div>
+                <h3 id="profile-username">Người chơi</h3>
+                <p class="profile-meta">Mã kết bạn: <strong id="profile-code">#CR-0000</strong></p>
+                <p class="profile-meta">Hạng hiện tại: <strong id="profile-rank">Tân Thủ</strong></p>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <span class="card-eyebrow">Thống kê trận đấu</span>
+              <div class="profile-stats-grid">
+                <div class="score-box score-x">
+                  <span class="score-label">Thắng quân X</span>
+                  <strong id="profile-score-x" class="score-value">0</strong>
+                </div>
+                <div class="score-box score-o">
+                  <span class="score-label">Thắng quân O</span>
+                  <strong id="profile-score-o" class="score-value">0</strong>
+                </div>
+                <div class="score-box">
+                  <span class="score-label">Ván hòa</span>
+                  <strong id="profile-score-draw" class="score-value">0</strong>
+                </div>
+                <div class="score-box">
+                  <span class="score-label">Bạn bè</span>
+                  <strong id="profile-friend-count" class="score-value">0</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================================================================== -->
+  <!-- MÀN HÌNH 3: SÂN ĐẤU CỜ CARO 15x15 + SIDE PANEL                       -->
+  <!-- ==================================================================== -->
+  <div id="game-screen" class="game-screen hidden">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button id="btn-back-lobby" type="button" class="btn btn-secondary btn-sm">
+          &larr; Về Sảnh Đấu
+        </button>
+        <div>
+          <strong id="game-room-title">Phòng Đấu PvP</strong>
+          <span id="game-room-code" class="version-pill">#LOCAL</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="user-badge" id="user-badge">
+          <span class="user-avatar" id="user-avatar">K</span>
+          <span class="user-name" id="user-name">Khách</span>
+        </div>
+        <button id="btn-game-login-prompt" type="button" class="btn btn-primary btn-sm hidden">
+          Đăng nhập
+        </button>
+        <button id="btn-theme-toggle" type="button" class="btn btn-secondary btn-sm">
+          Theme: Gỗ Cổ Điển
+        </button>
+        <button id="btn-logout" type="button" class="btn btn-danger-outline btn-sm">
+          Đăng xuất
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- Bàn cờ 15x15 bên trái -->
+      <section class="board-stage" aria-label="Bàn cờ Caro 15x15">
+        <div class="board-frame">
+          <div class="coord-top" id="coord-top" aria-hidden="true"></div>
+          <div class="board-middle">
+            <div class="coord-left" id="coord-left" aria-hidden="true"></div>
+            <div class="board-wrapper">
+              <div id="caro-board" class="caro-board" role="grid" aria-label="Lưới bàn cờ 15x15"></div>
+              <svg id="win-line-svg" class="win-line-svg" viewBox="0 0 1500 1500" preserveAspectRatio="none" aria-hidden="true"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Side Panel bên phải -->
+      <aside class="side-panel" aria-label="Bảng điều khiển trận đấu">
+        <div id="status-card" class="panel-card status-card turn-x">
+          <span class="card-eyebrow">Trạng thái ván đấu</span>
+          <h2 id="status-title" class="status-title">Lượt của quân X</h2>
+          <p id="status-desc" class="status-desc">Click vào ô trống bất kỳ để đánh quân.</p>
+        </div>
+
+        <div class="panel-card">
+          <span class="card-eyebrow">Tỉ số trận đấu</span>
+          <div class="score-grid">
+            <div class="score-box score-x">
+              <span id="label-player-x" class="score-label">Quân X</span>
+              <strong id="score-x" class="score-value">0</strong>
+            </div>
+            <div class="score-box score-o">
+              <span id="label-player-o" class="score-label">Quân O</span>
+              <strong id="score-o" class="score-value">0</strong>
+            </div>
+          </div>
+          <div class="meta-row">
+            <span>Ván hòa: <strong id="score-draw">0</strong></span>
+            <span>Số nước đi: <strong id="move-count">0</strong> / 225</span>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <span class="card-eyebrow">Luật chiến thắng (5 quân liên tiếp)</span>
+          <label class="rule-switch" for="rule-block-toggle">
+            <div>
+              <strong id="rule-label">Luật chặn 2 đầu (Caro VN)</strong>
+              <p id="rule-hint" class="rule-hint">
+                Đủ 5 quân nhưng bị đối thủ chặn cả 2 đầu sẽ chưa thắng.
+              </p>
+            </div>
+            <input id="rule-block-toggle" type="checkbox" checked />
+            <span class="switch-slider" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div class="panel-actions">
+          <button id="btn-reset-board" type="button" class="btn btn-primary btn-full">
+            Reset bàn cờ (Ván mới)
+          </button>
+          <button id="btn-reset-scores" type="button" class="btn btn-secondary btn-full">
+            Đặt lại tỉ số về 0
+          </button>
+        </div>
+
+        <div class="panel-card tech-note">
+          <span class="card-eyebrow">Thuật toán V1.0</span>
+          <p>
+            Duyệt <strong>8 hướng gom thành 4 trục</strong> (ngang, dọc, chéo chính, chéo phụ)
+            từ ô vừa đánh — độ phức tạp <code>O(1)</code>. Đồng bộ logic với lõi C++ <code>int** board</code>.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Thông báo Toast gọn ở góc dưới -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

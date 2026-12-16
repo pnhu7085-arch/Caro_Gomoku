@@ -1,0 +1,6 @@
+.agent/
+.agents/
+build/
+out/
+data/
+assets/

@@ -1,0 +1,27 @@
+# Build artifacts
+build/
+out/
+cmake-build-*/
+*.exe
+*.o
+*.obj
+*.pdb
+*.ilk
+*.out
+
+# IDE & Editor files
+.vscode/
+.vs/
+.idea/
+*.user
+*.suo
+CMakeUserPresets.json
+
+# Runtime user data (giu lai thu muc qua .gitkeep)
+data/*.txt
+data/*.dat
+!data/.gitkeep
+
+# OS generated files
+Thumbs.db
+.DS_Store

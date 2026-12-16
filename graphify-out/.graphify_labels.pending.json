@@ -1,0 +1,13 @@
+{
+  "0": "app.js",
+  "1": "file_manager.cpp",
+  "2": "caro_logic.cpp",
+  "3": "caro_ui.cpp",
+  "4": "loadUsersMap",
+  "5": "Cờ Caro (Gomoku - 5 Quân Liên Tiếp) — Raylib C/C++",
+  "6": "Kiến trúc Dự án Cờ Caro (Gomoku - Raylib C/C++ & Web HTML5)",
+  "7": "bindEvents",
+  "8": "renderLobby",
+  "9": "initApp",
+  "10": "handleMove"
+}
