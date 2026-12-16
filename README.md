@@ -21,21 +21,17 @@ KTLT-BTL/
 │   ├── caro_ui.h/.cpp      # Giao diện Wood/Dark, Auth, hover preview, line thắng phát sáng, Side Panel
 │   └── file_manager.h/.cpp # Đăng ký / Đăng nhập và lưu tỉ số người chơi (data/users.txt)
 ├── web/
-│   ├── index.html          # Bản giao diện Web HTML5 chạy trực tiếp trên trình duyệt
+│   ├── index.html          # Bản giao diện Web HTML5 (Trang chính, Sảnh Đấu, Bàn cờ)
 │   ├── style.css           # Stylesheet 2 theme Gỗ Cổ Điển / Dark Mode
-│   └── app.js              # Logic Cờ Caro V1.0 + Tạo tài khoản / Đăng nhập (localStorage)
-├── assets/
-│   ├── fonts/              # Font chữ (nếu bổ sung font tiếng Việt)
-│   └── sounds/             # Hiệu ứng âm thanh
-└── data/                   # Dữ liệu lưu trữ tài khoản, tỉ số & lịch sử đấu
+│   └── app.js              # Logic Cờ Caro V1.0 + Đăng nhập / Kết bạn / Tìm phòng
+├── run-web.bat             # Nhấp đúp để chạy nhanh bản Web tại http://127.0.0.1:8000
+└── data/                   # Dữ liệu lưu trữ tài khoản & tỉ số (bản C++)
 ```
 
 ## Chạy nhanh bản Web HTML5 (Không cần cài trình biên dịch)
 
-Mở trực tiếp file `web/index.html` bằng trình duyệt (Chrome, Edge, Firefox) để trải nghiệm ngay:
-- Tạo tài khoản / Đăng nhập / Chơi nhanh (Khách).
-- Bàn cờ `15x15` đánh X/O luân phiên, hover preview, chấm nước đi cuối, đường line phát sáng 5 quân thắng.
-- Công tắc chuyển **Luật chặn 2 đầu (Caro VN)** / **Không chặn**, đổi Theme Gỗ/Dark và nút Reset bàn cờ.
+- **Cách 1 (Khuyên dùng):** Nhấp đúp file `run-web.bat` -> trình duyệt tự mở `http://127.0.0.1:8000`.
+- **Cách 2:** Nhấp đúp trực tiếp file `web/index.html` bằng Chrome / Edge.
 
 ## Hướng dẫn Build & Chạy bản C++ Raylib (Windows)
 

@@ -17,6 +17,9 @@ cmake-build-*/
 *.suo
 CMakeUserPresets.json
 
+# Generated Graphify cache (chay cuc bo, khong push len GitHub)
+graphify-out/
+
 # Runtime user data (giu lai thu muc qua .gitkeep)
 data/*.txt
 data/*.dat
